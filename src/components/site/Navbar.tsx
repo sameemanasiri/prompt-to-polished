@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Lock, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -38,6 +39,9 @@ export function Navbar() {
           ))}
         </ul>
         <div className="flex items-center gap-3">
+          <Link to="/admin" aria-label="Admin" className="hidden items-center gap-1.5 rounded-full border border-border px-3 py-2 text-xs text-muted-foreground transition hover:border-gold hover:text-gold sm:flex">
+            <Lock className="h-3.5 w-3.5" />Admin
+          </Link>
           <a href="#booking" className="rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-gold-foreground transition hover:brightness-110">
             Book Now
           </a>

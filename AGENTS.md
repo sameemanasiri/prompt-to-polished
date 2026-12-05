@@ -30,5 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Portfolio photos and WhatsApp number live in localStorage via src/lib/portfolio-store.ts (prototype, no backend yet); move to Lovable Cloud if multi-device admin is needed.
+- All site + admin data (photos, bookings, packages, hero text, WhatsApp number) live in localStorage via src/lib/portfolio-store.ts (prototype, no backend); move to Lovable Cloud if visitors must see admin changes or bookings must reach the admin from other devices.
+- Admin dashboard tab lives in the URL (?tab=) on /admin; revenue counts only Confirmed + Completed bookings.
 - Admin PIN gate is a client-side demo only — not real security.

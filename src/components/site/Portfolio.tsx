@@ -10,7 +10,9 @@ export function Portfolio() {
   const { photos } = useStore();
   const [tab, setTab] = useState<(typeof TABS)[number]>("All");
   const [index, setIndex] = useState<number | null>(null);
-  const visible = photos.filter((p) => !p.hidden && (tab === "All" || p.category === tab));
+  const visible = photos
+    .filter((p) => tab === "All" || p.category === tab)
+    .sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
   return (
     <section id="portfolio" className="mx-auto max-w-7xl px-6 py-28">

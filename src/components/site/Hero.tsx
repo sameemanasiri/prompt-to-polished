@@ -1,6 +1,9 @@
+import { useStore } from "@/lib/portfolio-store";
+
 const HERO = "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=2000&q=80";
 
 export function Hero() {
+  const { hero } = useStore();
   return (
     <section id="top" className="relative flex min-h-screen items-center overflow-hidden">
       <img src={HERO} alt="London skyline at dusk" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
@@ -12,11 +15,10 @@ export function Hero() {
           On-Location Photography • United Kingdom
         </span>
         <h1 className="mt-8 text-5xl font-medium leading-[1.05] sm:text-7xl lg:text-8xl">
-          Capturing Timeless Stories, <em className="text-gold">Wherever You Are.</em>
+          {hero.headline} <em className="text-gold">{hero.accent}</em>
         </h1>
         <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          No fixed studio — I come to you. Homes, wild coastlines, grand venues and commercial spaces across the UK,
-          photographed in natural light with an editorial eye.
+          {hero.subtext}
         </p>
         <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
           <a href="#booking" className="rounded-full bg-gold px-8 py-4 text-sm font-medium text-gold-foreground transition hover:brightness-110">

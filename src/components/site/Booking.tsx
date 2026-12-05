@@ -1,35 +1,43 @@
 import { useState, type FormEvent } from "react";
 import { ArrowLeft, MessageCircle } from "lucide-react";
-import { PACKAGES, buildWhatsappUrl, useStore } from "@/lib/portfolio-store";
+import { actions, buildWhatsappUrl, useStore } from "@/lib/portfolio-store";
 import { cn } from "@/lib/utils";
 import { Eyebrow, Reveal } from "./Reveal";
 
-type Form = { name: string; pkg: string; date: string; location: string; notes: string };
+type Form = { name: string; contact: string; pkg: string; date: string; location: string; notes: string };
 const field = "w-full rounded-sm border border-input bg-background px-4 py-3 text-sm outline-hidden transition-colors placeholder:text-muted-foreground/60 focus:border-gold";
 
 export function Booking({ pkg, setPkg }: { pkg: string; setPkg: (v: string) => void }) {
-  const { whatsapp } = useStore();
-  const [f, setF] = useState({ name: "", date: "", location: "", notes: "" });
+  const { whatsapp, packages } = useStore();
+  const [f, setF] = useState({ name: "", contact: "", date: "", location: "", notes: "" });
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
   const [preview, setPreview] = useState<Form | null>(null);
+  const [sent, setSent] = useState(false);
   const today = new Date().toISOString().slice(0, 10);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const er: Partial<Record<keyof Form, string>> = {};
     if (f.name.trim().length < 2) er.name = "Please enter your full name";
+    if (f.contact.trim().length < 5) er.contact = "Please enter an email or phone number";
     if (!pkg) er.pkg = "Please choose a package";
     if (!f.date) er.date = "Please choose a date";
     else if (f.date < today) er.date = "Date must be in the future";
     if (f.location.trim().length < 2) er.location = "Please enter a UK city or postcode";
     setErrors(er);
-    if (Object.keys(er).length === 0) setPreview({ ...f, pkg, name: f.name.trim(), location: f.location.trim(), notes: f.notes.trim() });
+    if (Object.keys(er).length === 0) setPreview({ ...f, pkg, name: f.name.trim(), contact: f.contact.trim(), location: f.location.trim(), notes: f.notes.trim() });
   };
 
   const send = () => {
     if (!preview) return;
+    const p = packages.find((x) => x.name === preview.pkg);
+    actions.addBooking({ ...preview, price: p?.price ?? 0, category: p?.category ?? "Custom", status: "Pending" });
     const date = new Date(preview.date).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     window.open(buildWhatsappUrl(whatsapp, { ...preview, date }), "_blank", "noopener,noreferrer");
+    setPreview(null);
+    setF({ name: "", contact: "", date: "", location: "", notes: "" });
+    setPkg("");
+    setSent(true);
   };
 
   return (
@@ -47,7 +55,7 @@ export function Booking({ pkg, setPkg }: { pkg: string; setPkg: (v: string) => v
               <div>
                 <h3 className="text-3xl">Confirm your request</h3>
                 <dl className="mt-6 divide-y divide-border border-y border-border text-sm">
-                  {([["Name", preview.name], ["Package", preview.pkg], ["Preferred date", new Date(preview.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })], ["Location", preview.location], ["Notes", preview.notes || "—"]] as const).map(([k, v]) => (
+                  {([["Name", preview.name], ["Contact", preview.contact], ["Package", preview.pkg], ["Preferred date", new Date(preview.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })], ["Location", preview.location], ["Notes", preview.notes || "—"]] as const).map(([k, v]) => (
                     <div key={k} className="grid grid-cols-[120px_minmax(0,1fr)] gap-4 py-3">
                       <dt className="text-muted-foreground">{k}</dt>
                       <dd className="break-words">{v}</dd>
@@ -61,13 +69,17 @@ export function Booking({ pkg, setPkg }: { pkg: string; setPkg: (v: string) => v
               </div>
             ) : (
               <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
-                <Field label="Full Name" error={errors.name} className="sm:col-span-2">
+                {sent && <p className="rounded-sm border border-gold/40 bg-gold/5 p-4 text-sm text-gold sm:col-span-2">Thank you — your request has been received. Finish sending it in WhatsApp and I'll be in touch shortly.</p>}
+                <Field label="Client Name" error={errors.name}>
                   <input id="name" className={field} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="Charlotte Hayes" />
+                </Field>
+                <Field label="Email / Phone" error={errors.contact}>
+                  <input id="contact" className={field} value={f.contact} onChange={(e) => setF({ ...f, contact: e.target.value })} placeholder="07700 900123" />
                 </Field>
                 <Field label="Shoot Package" error={errors.pkg}>
                   <select id="pkg" className={field} value={pkg} onChange={(e) => setPkg(e.target.value)}>
                     <option value="">Choose a package…</option>
-                    {PACKAGES.map((p) => <option key={p.id} value={p.name}>{p.name} — £{p.price}</option>)}
+                    {packages.map((p) => <option key={p.id} value={p.name}>{p.name} — £{p.price}</option>)}
                     <option value="Custom Enquiry">Custom Enquiry</option>
                   </select>
                 </Field>
