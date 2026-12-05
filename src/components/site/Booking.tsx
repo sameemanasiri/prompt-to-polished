@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { Eyebrow, Reveal } from "./Reveal";
 
 type Form = { name: string; contact: string; pkg: string; date: string; location: string; notes: string };
-const field = "w-full rounded-sm border border-input bg-background px-4 py-3 text-sm outline-hidden transition-colors placeholder:text-muted-foreground/60 focus:border-gold";
+const field = "w-full border-0 border-b border-input bg-transparent px-1 py-3 text-sm outline-hidden transition-colors placeholder:text-muted-foreground/60 focus:border-gold";
 
 export function Booking({ pkg, setPkg }: { pkg: string; setPkg: (v: string) => void }) {
   const { whatsapp, packages } = useStore();
@@ -42,15 +42,15 @@ export function Booking({ pkg, setPkg }: { pkg: string; setPkg: (v: string) => v
 
   return (
     <section id="booking" className="relative overflow-hidden border-t border-border py-28">
-      <div className="absolute left-1/2 top-0 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-gold/5 blur-3xl" />
+      <div className="absolute left-1/2 top-0 h-[400px] w-[800px] -translate-x-1/2 rounded-none bg-gold/5 blur-3xl" />
       <div className="relative mx-auto max-w-3xl px-6">
         <Reveal className="mb-12 text-center">
           <Eyebrow>Book a Shoot</Eyebrow>
-          <h2 className="text-4xl sm:text-6xl">Let's create something timeless.</h2>
+          <h2 className="text-3xl uppercase tracking-[0.12em] sm:text-5xl">Let's create something timeless.</h2>
           <p className="mt-4 text-muted-foreground">Send your details straight to my WhatsApp Business — I usually reply within a few hours.</p>
         </Reveal>
         <Reveal>
-          <div className="rounded-sm border border-border bg-card p-6 sm:p-10">
+          <div className="border border-border bg-stone p-6 sm:p-10">
             {preview ? (
               <div>
                 <h3 className="text-3xl">Confirm your request</h3>
@@ -63,8 +63,8 @@ export function Booking({ pkg, setPkg }: { pkg: string; setPkg: (v: string) => v
                   ))}
                 </dl>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <button onClick={() => setPreview(null)} className="flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm hover:border-gold"><ArrowLeft className="h-4 w-4" />Edit details</button>
-                  <button onClick={send} className="flex flex-1 items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-gold-foreground hover:brightness-110"><MessageCircle className="h-4 w-4" />Send via WhatsApp</button>
+                  <button onClick={() => setPreview(null)} className="flex items-center justify-center gap-2 rounded-none border border-border px-6 py-3 text-sm hover:border-gold"><ArrowLeft className="h-4 w-4" />Edit details</button>
+                  <button onClick={send} className="flex flex-1 items-center justify-center gap-2 rounded-none bg-gold px-6 py-3 text-sm font-medium text-gold-foreground hover:brightness-110"><MessageCircle className="h-4 w-4" />Send via WhatsApp</button>
                 </div>
               </div>
             ) : (
@@ -84,7 +84,7 @@ export function Booking({ pkg, setPkg }: { pkg: string; setPkg: (v: string) => v
                   </select>
                 </Field>
                 <Field label="Preferred Date" error={errors.date}>
-                  <input id="date" type="date" min={today} className={cn(field, "[color-scheme:dark]")} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} />
+                  <input id="date" type="date" min={today} className={cn(field, "[color-scheme:light]")} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} />
                 </Field>
                 <Field label="UK City / Postcode" error={errors.location} className="sm:col-span-2">
                   <input id="location" className={field} value={f.location} onChange={(e) => setF({ ...f, location: e.target.value })} placeholder="London, SW1A" />
@@ -92,7 +92,7 @@ export function Booking({ pkg, setPkg }: { pkg: string; setPkg: (v: string) => v
                 <Field label="Additional Notes" className="sm:col-span-2">
                   <textarea id="notes" rows={4} className={field} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} placeholder="Your vision, preferred time of day, number of people…" />
                 </Field>
-                <button type="submit" className="rounded-full bg-gold px-6 py-4 text-sm font-medium text-gold-foreground hover:brightness-110 sm:col-span-2">Review Booking</button>
+                <button type="submit" className="rounded-none bg-gold px-6 py-4 text-xs uppercase tracking-[0.2em] font-medium text-gold-foreground hover:brightness-110 sm:col-span-2">Review Booking</button>
               </form>
             )}
           </div>

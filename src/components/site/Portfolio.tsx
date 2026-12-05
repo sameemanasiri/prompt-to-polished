@@ -18,7 +18,7 @@ export function Portfolio() {
     <section id="portfolio" className="mx-auto max-w-7xl px-6 py-28">
       <Reveal className="mb-14 text-center">
         <Eyebrow>Selected Work</Eyebrow>
-        <h2 className="text-4xl sm:text-6xl">The Portfolio</h2>
+        <h2 className="text-3xl uppercase tracking-[0.12em] sm:text-5xl">The Portfolio</h2>
       </Reveal>
       <div className="mb-12 flex flex-wrap justify-center gap-2">
         {TABS.map((t) => (
@@ -26,7 +26,7 @@ export function Portfolio() {
             key={t}
             onClick={() => setTab(t)}
             className={cn(
-              "relative px-5 py-2 text-sm transition-colors",
+              "relative px-5 py-2 text-[11px] uppercase tracking-[0.2em] transition-colors",
               tab === t ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -40,13 +40,13 @@ export function Portfolio() {
           <button
             key={p.id}
             onClick={() => setIndex(i)}
-            className="group relative mb-5 block w-full overflow-hidden rounded-sm border border-border bg-card text-left break-inside-avoid"
+            className="group relative mb-5 block w-full overflow-hidden rounded-sm bg-card text-left break-inside-avoid"
           >
             <img src={p.src} alt={p.title} loading="lazy" className="w-full transition-transform duration-700 group-hover:scale-105" />
-            <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-background/90 via-background/20 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+            <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-espresso/85 via-espresso/20 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
               <span className="mb-2 text-[10px] uppercase tracking-[0.3em] text-gold">{p.category}</span>
-              <span className="font-serif text-2xl">{p.title}</span>
-              <span className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground"><MapPin className="h-3 w-3" />{p.location}</span>
+              <span className="text-lg uppercase tracking-[0.12em] text-background">{p.title}</span>
+              <span className="mt-1 flex items-center gap-1.5 text-xs text-background/80"><MapPin className="h-3 w-3" />{p.location}</span>
             </div>
           </button>
         ))}
