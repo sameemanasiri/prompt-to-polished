@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Portfolio photos and WhatsApp number live in localStorage via src/lib/portfolio-store.ts (prototype, no backend yet); move to Lovable Cloud if multi-device admin is needed.
+- Admin PIN gate is a client-side demo only — not real security.
