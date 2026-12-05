@@ -26,5 +26,5 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
 }
 
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="mb-4 flex items-center justify-center gap-4 text-[11px] font-medium uppercase tracking-[0.35em] text-gold"><span className="h-px w-10 bg-gold/60" />{children}<span className="h-px w-10 bg-gold/60" /></p>;
+  return <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.35em] text-gold">{children}</p>;
 }
